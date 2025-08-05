@@ -1,0 +1,171 @@
+--// Freeze Trade GUI Script with Active State Colors //--
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+-- Main Frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 300, 0, 320)
+mainFrame.Position = UDim2.new(0.5, -150, 0.5, -160)
+mainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Parent = screenGui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = mainFrame
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundTransparency = 1
+title.Text = "Trade Control"
+title.TextScaled = true
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.GothamBold
+title.Parent = mainFrame
+
+-- Username Box
+local usernameBox = Instance.new("TextBox")
+usernameBox.Size = UDim2.new(0.8, 0, 0, 35)
+usernameBox.Position = UDim2.new(0.1, 0, 0.18, 0)
+usernameBox.PlaceholderText = "Enter username"
+usernameBox.Text = ""
+usernameBox.Font = Enum.Font.Gotham
+usernameBox.TextSize = 16
+usernameBox.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+usernameBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+usernameBox.Parent = mainFrame
+
+local boxCorner = Instance.new("UICorner")
+boxCorner.CornerRadius = UDim.new(0, 8)
+boxCorner.Parent = usernameBox
+
+-- Search Button
+local searchBtn = Instance.new("TextButton")
+searchBtn.Size = UDim2.new(0.8, 0, 0, 35)
+searchBtn.Position = UDim2.new(0.1, 0, 0.32, 0)
+searchBtn.Text = "Search"
+searchBtn.Font = Enum.Font.GothamBold
+searchBtn.TextSize = 16
+searchBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+searchBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+searchBtn.Parent = mainFrame
+
+local searchCorner = Instance.new("UICorner")
+searchCorner.CornerRadius = UDim.new(0, 8)
+searchCorner.Parent = searchBtn
+
+-- Avatar Image
+local avatarImage = Instance.new("ImageLabel")
+avatarImage.Size = UDim2.new(0, 80, 0, 80)
+avatarImage.Position = UDim2.new(0.5, -40, 0.50, 0)
+avatarImage.BackgroundTransparency = 1
+avatarImage.Image = ""
+avatarImage.Parent = mainFrame
+
+local avatarCorner = Instance.new("UICorner")
+avatarCorner.CornerRadius = UDim.new(1, 0)
+avatarCorner.Parent = avatarImage
+
+-- Player Name Label
+local playerNameLabel = Instance.new("TextLabel")
+playerNameLabel.Size = UDim2.new(1, 0, 0, 25)
+playerNameLabel.Position = UDim2.new(0, 0, 0.80, 0)
+playerNameLabel.BackgroundTransparency = 1
+playerNameLabel.Text = ""
+playerNameLabel.TextScaled = true
+playerNameLabel.Font = Enum.Font.GothamBold
+playerNameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+playerNameLabel.Parent = mainFrame
+
+-- Freeze Button
+local freezeBtn = Instance.new("TextButton")
+freezeBtn.Size = UDim2.new(0.8, 0, 0, 35)
+freezeBtn.Position = UDim2.new(0.1, 0, 0.90, -35)
+freezeBtn.Text = "Freeze Trade"
+freezeBtn.Font = Enum.Font.GothamBold
+freezeBtn.TextSize = 16
+freezeBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60) -- Default gray
+freezeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+freezeBtn.Parent = mainFrame
+
+local freezeCorner = Instance.new("UICorner")
+freezeCorner.CornerRadius = UDim.new(0, 8)
+freezeCorner.Parent = freezeBtn
+
+-- Force Trade Button
+local forceBtn = Instance.new("TextButton")
+forceBtn.Size = UDim2.new(0.8, 0, 0, 35)
+forceBtn.Position = UDim2.new(0.1, 0, 0.90, 5)
+forceBtn.Text = "Force Trade"
+forceBtn.Font = Enum.Font.GothamBold
+forceBtn.TextSize = 16
+forceBtn.BackgroundColor3 = Color3.fromRGB(80, 30, 30)
+forceBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+forceBtn.Parent = mainFrame
+
+local forceCorner = Instance.new("UICorner")
+forceCorner.CornerRadius = UDim.new(0, 8)
+forceCorner.Parent = forceBtn
+
+-- Search Functionality
+searchBtn.MouseButton1Click:Connect(function()
+    local playerName = usernameBox.Text
+    local player = Players:FindFirstChild(playerName)
+
+    if player then
+        local thumbType = Enum.ThumbnailType.HeadShot
+        local thumbSize = Enum.ThumbnailSize.Size100x100
+        local content, isReady = Players:GetUserThumbnailAsync(player.UserId, thumbType, thumbSize)
+        
+        avatarImage.Image = content
+        playerNameLabel.Text = player.Name
+    else
+        avatarImage.Image = ""
+        playerNameLabel.Text = "Player not found"
+    end
+end)
+
+-- Freeze Button Functionality with Toggle Color
+local freezeActive = false
+freezeBtn.MouseButton1Click:Connect(function()
+    local playerName = usernameBox.Text
+    local player = Players:FindFirstChild(playerName)
+
+    if player then
+        freezeActive = not freezeActive
+        if freezeActive then
+            freezeBtn.BackgroundColor3 = Color3.fromRGB(150, 0, 0) -- Red
+            print("Freezing trade for: " .. player.Name)
+        else
+            freezeBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60) -- Gray
+            print("Unfreezing trade for: " .. player.Name)
+        end
+    else
+        warn("No player found to freeze.")
+    end
+end)
+
+-- Force Trade Button Functionality with Green Flash
+forceBtn.MouseButton1Click:Connect(function()
+    local playerName = usernameBox.Text
+    local player = Players:FindFirstChild(playerName)
+
+    if player then
+        print("Forcing trade with: " .. player.Name)
+        local originalColor = forceBtn.BackgroundColor3
+        forceBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 0) -- Green
+        task.delay(1, function()
+            forceBtn.BackgroundColor3 = originalColor
+        end)
+    else
+        warn("No player found to force trade.")
+    end
+end)
